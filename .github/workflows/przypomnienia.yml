@@ -20,11 +20,11 @@ jobs:
   przypomnienia:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Instalacja biblioteki do maili
         run: npm install nodemailer@6 --no-save --no-audit --no-fund
@@ -40,4 +40,4 @@ jobs:
           CALENDAR_URL: ${{ vars.CALENDAR_URL }}
           TEST_DATE: ${{ inputs.test_date }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-        run: node scripts/przypomnienia.mjs
+        run: node .github/workflows/przypomnienia.mjs
